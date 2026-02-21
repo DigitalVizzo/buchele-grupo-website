@@ -1,0 +1,165 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #05091a;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Gradient text ── */
+.text-gold {
+  background: linear-gradient(135deg, #F5C831 0%, #fde68a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-blue {
+  background: linear-gradient(135deg, #35B0E5 0%, #7dd3f8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.anim-1 { animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
+.anim-2 { animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.25s both; }
+.anim-3 { animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.4s both; }
+.anim-4 { animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.55s both; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-yellow {
+  background: #F5C831;
+  color: #05091a;
+}
+.btn-yellow:hover { background: #fde68a; transform: translateY(-2px); }
+
+.btn-white {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+}
+.btn-white:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+.btn-dark {
+  background: #05091a;
+  color: #F5C831;
+  border: 2px solid #05091a;
+}
+.btn-dark:hover { background: #0a1128; transform: translateY(-2px); }
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #fff;
+}
+.btn-whatsapp:hover { background: #22c55e; transform: translateY(-2px); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #05091a; }
+::-webkit-scrollbar-thumb { background: #F5C831; border-radius: 2px; }
+
+/* ── Split layout ── */
+.split { display: grid; }
+
+@media (min-width: 768px) {
+  .split-55-45 { grid-template-columns: 55% 45%; }
+  .split-45-55 { grid-template-columns: 45% 55%; }
+}
+
+/* ── Mobile utils ── */
+.mobile-stack { display: flex; flex-direction: column; }
+@media (min-width: 640px) {
+  .mobile-stack { flex-direction: row; }
+}
+
+/* ── Section diagonal ── */
+.diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  padding-bottom: 12vw;
+}
+.diagonal-both {
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+  padding-top: 8vw;
+  padding-bottom: 8vw;
+  margin-top: -4vw;
+}
+
+/* ── Tag/badge ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+}
+.tag-yellow { background: #F5C831; color: #05091a; }
+.tag-blue   { background: rgba(53,176,229,0.15); color: #35B0E5; border: 1px solid rgba(53,176,229,0.3); }
+.tag-white  { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+
+/* ── Hover lift ── */
+.lift { transition: transform 0.25s ease; }
+.lift:hover { transform: translateY(-4px); }
+
+/* ── Thin divider ── */
+.divider { height: 1px; background: rgba(255,255,255,0.07); }
+.divider-gold { height: 1px; background: linear-gradient(90deg, transparent, #F5C831, transparent); }
+
+/* ── Service card hover ── */
+.service-card {
+  position: relative;
+  padding: clamp(24px, 3vw, 36px);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  cursor: default;
+  transition: background 0.25s ease;
+}
+.service-card:hover { background: rgba(245,200,49,0.04); }
+.service-card:hover .service-num { color: rgba(245,200,49,0.18); }
+.service-num {
+  transition: color 0.25s ease;
+}
+
+/* ── Split sections stack on mobile ── */
+@media (max-width: 767px) {
+  .split { display: flex; flex-direction: column; }
+  .split > div { min-height: 300px; }
+  .split .img-order-1 { order: 1; }
+  .split .txt-order-2 { order: 2; }
+}
